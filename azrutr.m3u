@@ -47,8 +47,6 @@ https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
 https://live.artidijitalmedya.com/artidijital_aksutv/aksutv/playlist.m3u8
 #EXTINF:-1 tvg-id="AlZahraTVTurkic.tr@SD" group-title="Türkiyə",Al-Zahra TV Turkic (720p)
 https://live.al-zahratv.com/live/playlist.m3u8
-#EXTINF:-1 tvg-id="AlanyaPostaTV.tr@SD" group-title="Türkiyə",Alanya Posta TV (1080p)
-https://api-tv3.yayin.com.tr/postatv/postatv/playlist.m3u8
 #EXTINF:-1 tvg-id="AlmahriahTV.tr@SD" group-title="Türkiyə",Almahriah TV (576p)
 https://starmenajo.com/hls/almahriah/index.m3u8
 #EXTINF:-1 tvg-id="AnadoluNetTV.tr@SD" group-title="Türkiyə",Anadolu Net TV (1080p)
@@ -57,14 +55,10 @@ https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/playlist.m3u
 http://1.rtmp.org/tv217/yayin.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="ATV.tr@SD" group-title="Türkiyə",ATV (360p)
 http://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_360p.m3u8
-#EXTINF:-1 tvg-id="ATVAlanya.tr@SD" group-title="Türkiyə",ATV Alanya (1080p)
-https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8
 #EXTINF:-1 tvg-id="BenguturkTV.tr@SD" group-title="Türkiyə",BENGÜTÜRK TV (720p)
 https://tv.ensonhaber.com/benguturk/benguturk.m3u8
 #EXTINF:-1 tvg-id="BiKanal.tr@SD" group-title="Türkiyə",Bi Kanal (1080p)
 https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8
-#EXTINF:-1 tvg-id="BirTV.tr@SD" group-title="Türkiyə",Bir TV (720p)
-https://edge.taksimbilisim.com/birtv/bant1/playlist.m3u8
 #EXTINF:-1 tvg-id="BloombergHT.tr@SD" group-title="Türkiyə",Bloomberg HT (720p)
 https://mumbai-edge.smartplaytv.in/BloombergHT/index.m3u8
 #EXTINF:-1 tvg-id="BRTV.tr@SD" group-title="Türkiyə",BRTV (720p)
@@ -95,8 +89,6 @@ https://canli.edessatv.com/hls/stream.m3u8
 https://cdn.ekoturk.net/hls/master.m3u8
 #EXTINF:-1 tvg-id="ERTV.tr@SD" group-title="Türkiyə",Er TV (1080p)
 https://live.artidijitalmedya.com/artidijital_ertv_new/ertv/playlist.m3u8
-#EXTINF:-1 tvg-id="ErzurumWebTV.tr@SD" group-title="Türkiyə",Erzurum Web TV (720p)
-https://win29.yayin.com.tr/erzurumwebtv/erzurumwebtv/iptvdelisi.m3u8
 #EXTINF:-1 tvg-id="ESTV.tr@SD" group-title="Türkiyə",ES TV (720p)
 https://live.artidijitalmedya.com/artidijital_estv/estv/playlist.m3u8
 #EXTINF:-1 tvg-id="ETVKayseri.tr@SD" group-title="Türkiyə",ETV Kayseri (720p)
@@ -151,6 +143,8 @@ https://live.artidijitalmedya.com/artidijital_kanalfirat/kanalfirat/playlist.m3u
 https://live.artidijitalmedya.com/artidijital_kanalv/kanalv/playlist.m3u8
 #EXTINF:-1 tvg-id="KayTV.tr@SD" group-title="Türkiyə",Kay TV (576p)
 https://live.artidijitalmedya.com/artidijital_kaytv/kaytv/playlist.m3u8
+#EXTINF:-1 tvg-id="KayiTV.tr@SD" group-title="Türkiyə",Kayi TV (1080p)
+https://mediaserver1.castpin.com/hls/kayitv/index.m3u8
 #EXTINF:-1 tvg-id="KentTurk.tr@SD" group-title="Türkiyə",Kent Türk TV (1080p)
 https://live.artidijitalmedya.com/artidijital_kentturktv/kentturktv/playlist.m3u8
 #EXTINF:-1 tvg-id="KocaeliTV.tr@SD" group-title="Türkiyə",Kocaeli TV (1080p)
@@ -181,8 +175,8 @@ https://live.artidijitalmedya.com/artidijital_mercantv/mercantv/playlist.m3u8
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8
 #EXTINF:-1 tvg-id="MinikaGo.tr@SD" group-title="Türkiyə",Minika Go (720p)
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8
-#EXTINF:-1 tvg-id="NOW.tr@SD" group-title="Türkiyə",NOW (720p)
-https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8
+#EXTINF:-1 tvg-id="MojTV.tr@SD" group-title="Türkiyə",Moj TV (1080p)
+https://mojhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="" group-title="Türkiyə",NOW TV (720p)
 https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 #EXTINF:-1 tvg-id="NTV.tr@SD" group-title="Türkiyə",NTV (1080p)
@@ -223,6 +217,8 @@ http://139.162.182.79/live/test/index.m3u8
 https://b01c02nl.mediatriple.net/videoonlylive/mtisvwurbfcyslive/broadcast_58d915bd40efc.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SercemTV.tr@HD" group-title="Türkiyə",Sercem TV (1080p)
 https://canli.sercemtv.com.tr/hls/0/stream.m3u8
+#EXTINF:-1 tvg-id="ShowTV.tr@SD" group-title="Türkiyə",Show TV (1080p)
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8
 #EXTINF:-1 tvg-id="SozcuTV.tr@SD" group-title="Türkiyə",Sozcu TV (1080p)
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8
 #EXTINF:-1 tvg-id="SpacetoonTurkey.tr@SD" group-title="Türkiyə",Spacetoon Turkey (720p)
@@ -316,8 +312,6 @@ https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8
 http://178.134.1.158:8081/red/index.m3u8
 #EXTINF:-1 tvg-id="scifi.ru@SD" group-title="Rusiya",.sci-fi (576p)
 http://s7.merlive.am/Sci-Fi/index.m3u8
-#EXTINF:-1 tvg-id="1HDMusicTelevision.ru@HD" group-title="Rusiya",1HD Music Television (1080p)
-http://176.118.197.101/1HD/index.m3u8
 #EXTINF:-1 tvg-id="2x2.ru@SD" group-title="Rusiya",2x2 (576p)
 http://185.23.80.23:8080/2x2/index.m3u8
 #EXTINF:-1 tvg-id="360.ru@SD" group-title="Rusiya",360° (1080p)
@@ -328,6 +322,8 @@ https://edge-tv-ll.facecast.io/evacoder_hls_hi/UBZfFgtKB1JwTwoDERNQVGGs/index.m3
 https://stream8.cinerama.uz/1242/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="5minuttishiny.ru@SD" group-title="Rusiya",5 minut tishiny (1080p)
 https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8
+#EXTINF:-1 tvg-id="6TVGorlovka.ru@SD" group-title="Rusiya",6 TV Gorlovka (720p)
+http://91.214.48.158:4022/udp/224.2.2.4:10000
 #EXTINF:-1 tvg-id="A1.ru@SD" group-title="Rusiya",A1 (576p)
 http://s7.merlive.am/Amedia1/index.m3u8
 #EXTINF:-1 tvg-id="AISTTV.ru@SD" group-title="Rusiya",AIST TV (576p)
@@ -350,8 +346,6 @@ https://fs.uplink.kz/baby_time/mono.m3u8?token=onlinetv
 https://cdn-dvr.ntv.ru/Balabol/index.m3u8
 #EXTINF:-1 tvg-id="BoksTV.ru@SD" group-title="Rusiya",Boks TV (576p)
 http://s7.merlive.am/BoxTV/index.m3u8
-#EXTINF:-1 tvg-id="Bollywood.ru@HD" group-title="Rusiya",Bollywood HD (576p)
-http://176.118.197.101/Bollywood_HD/index.m3u8
 #EXTINF:-1 tvg-id="BRIDGE.ru@SD" group-title="Rusiya",BRIDGE (576p)
 http://194.143.148.28:8080/RT_DOC/index.m3u8
 #EXTINF:-1 tvg-id="BRIDGEHits.ru@SD" group-title="Rusiya",BRIDGE Hits (576p)
@@ -414,8 +408,6 @@ https://stream8.cinerama.uz/1421/tracks-v1a1/mono.m3u8
 http://185.23.80.23:8080/DumaTV/index.m3u8
 #EXTINF:-1 tvg-id="Enisey.ru@SD" group-title="Rusiya",Enisey (576p)
 http://tshift-1.telecoma.tv/enisei/index.m3u8
-#EXTINF:-1 tvg-id="Evrokino.ru@SD" group-title="Rusiya",Evrokino (576p)
-http://176.118.197.101/Evrokino/index.m3u8
 #EXTINF:-1 tvg-id="FashionTV.ru@SD" group-title="Rusiya",FashionTV (1080p)
 http://fashionlive.mediacdn.ru/cdn/fashiontv/playlist.m3u8
 #EXTINF:-1 tvg-id="FONMusic.ru@SD" group-title="Rusiya",FON Music (576p)
@@ -436,8 +428,6 @@ https://stream8.cinerama.uz/1445/tracks-v1a1/mono.m3u8
 http://88.212.7.14/live/test_home_uhd_tizen/playlist.m3u8
 #EXTINF:-1 tvg-id="HorosheeKino.ru@SD" group-title="Rusiya",Horoshee Kino (720p)
 https://live-rian.cdnvideo.ru/rian/rus-radio/playlist.m3u8
-#EXTINF:-1 tvg-id="IllusionPlus.ru@SD" group-title="Rusiya",Illusion+ (576p)
-http://176.118.197.101/Illuzion+/index.m3u8
 #EXTINF:-1 tvg-id="IndiyskoyeKino.ru@SD" group-title="Rusiya",Indiyskoye Kino (1080p)
 https://stream8.cinerama.uz/1060/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="InsaytTV.ru@4K" group-title="Rusiya",Insayt TV (2160p)
@@ -448,8 +438,6 @@ https://istoki.tv/live/stream1/playlist.m3u8
 http://s7.merlive.am/History2/index.m3u8
 #EXTINF:-1 tvg-id="KapitanFantastika.ru@SD" group-title="Rusiya",Kapitan Fantastika (576p)
 https://stream8.cinerama.uz/1406/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="KHL.ru@SD" group-title="Rusiya",KHL (576p)
-http://176.118.197.101/KHL/index.m3u8
 #EXTINF:-1 tvg-id="Kineko.ru@HD" group-title="Rusiya",Kineko HD (1080p)
 http://s7.merlive.am/kineko/index.m3u8
 #EXTINF:-1 tvg-id="KinoHit.ru@SD" group-title="Rusiya",KinoHit (576p)
@@ -472,8 +460,6 @@ http://s7.merlive.am/Kinosvidanie/index.m3u8
 http://s7.merlive.am/Kinoujas/index.m3u8
 #EXTINF:-1 tvg-id="KlukvaTV.ru@SD" group-title="Rusiya",Klukva TV (1080p)
 https://klukva.mediacdn.ru/cdn/klukva/playlist.m3u8
-#EXTINF:-1 tvg-id="Komedia.ru@SD" group-title="Rusiya",Komedia (576p)
-http://176.118.197.101/Komediya/index.m3u8
 #EXTINF:-1 tvg-id="KongressTV.ru@SD" group-title="Rusiya",Kongress TV (1080p)
 https://stitch.teletarget.ru/api/v1/hls/504/158/index.m3u8
 #EXTINF:-1 tvg-id="Ktoestkto.ru@SD" group-title="Rusiya",Kto est kto (576p)
@@ -506,8 +492,6 @@ https://live-minidey.cdnvideo.ru/minidey-srt/minidey/playlist.m3u8
 https://stream8.cinerama.uz/1218/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="Mir24.ru@SD" group-title="Rusiya",Mir 24 (1080p)
 https://stream8.cinerama.uz/1219/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="MirSeriala.ru@SD" group-title="Rusiya",Mir Seriala (576p)
-http://176.118.197.101/MirSeriala/index.m3u8
 #EXTINF:-1 tvg-id="MMATVcom.ru@SD" group-title="Rusiya",MMA-TV.com (1080p)
 https://stream8.cinerama.uz/1226/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="MosfilmGoldCollection.ru@SD" group-title="Rusiya",Mosfilm Gold Collection (576p)
@@ -548,6 +532,8 @@ http://s7.merlive.am/Nickelodeon/index.m3u8
 https://stream8.cinerama.uz/1502/playlist.m3u8
 #EXTINF:-1 tvg-id="Nostalgia.ru@SD" group-title="Rusiya",Nostalgia (576p)
 http://s7.merlive.am/Nostalgia/index.m3u8
+#EXTINF:-1 tvg-id="NovorossiyaTV.ru@SD" group-title="Rusiya",Novorossiya TV (1080p)
+http://31.131.139.253:9002/novoros/index.m3u8
 #EXTINF:-1 tvg-id="NST.ru@SD" group-title="Rusiya",NST (576p)
 https://vod.tuva.ru/nst/index.m3u8
 #EXTINF:-1 tvg-id="NTV.ru@SD" group-title="Rusiya",NTV (1080p)
@@ -556,8 +542,6 @@ https://stream8.cinerama.uz/1023/tracks-v1a1/mono.m3u8
 http://s7.merlive.am/NTVMir/index.m3u8
 #EXTINF:-1 tvg-id="NTVSeries.ru@SD" group-title="Rusiya",NTV Series (576p)
 http://s7.merlive.am/NTVSerial/index.m3u8
-#EXTINF:-1 tvg-id="NTVSledstviyeveli.ru@SD" group-title="Rusiya",NTV Sledstviye veli (1080p)
-https://mhd116.iptv2022.com/x/t4hRFz1R89Q6kjp3CL3WVQ,1792610109/streaming/sledstvie_veli_hd/324/1/index.m3u8
 #EXTINF:-1 tvg-id="NTVHit.ru@SD" group-title="Rusiya",NTV-Hit (576p)
 http://s7.merlive.am/ntvxit/index.m3u8
 #EXTINF:-1 tvg-id="o2tv.ru@SD" group-title="Rusiya",o2tv (576p)
@@ -630,8 +614,6 @@ https://stream8.cinerama.uz/1021/tracks-v1a1/mono.m3u8
 http://31.148.5.241/kanal_6/index.m3u8
 #EXTINF:-1 tvg-id="Russkiyroman.ru@SD" group-title="Rusiya",Russkiy roman (576p)
 http://s7.merlive.am/ruskiroman/index.m3u8
-#EXTINF:-1 tvg-id="Rybalkaiokhota.ru@SD" group-title="Rusiya",Rybalka i okhota (576p)
-https://fs.uplink.kz/ohota_i_ribalka/index.m3u8?token=onlinetv2
 #EXTINF:-1 tvg-id="Ryzhiy.ru@SD" group-title="Rusiya",Ryzhiy (576i)
 https://stream8.cinerama.uz/1407/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="SanktPeterburg.ru@HD" group-title="Rusiya",Sankt-Peterburg HD (720p)
@@ -672,6 +654,8 @@ https://stream.smotrim.ru/hls2/fasttv09/playlist_3.m3u8
 http://serv30.vintera.tv:8081/sochi/sochi_stream/playlist.m3u8
 #EXTINF:-1 tvg-id="Solnce.ru@SD" group-title="Rusiya",Solnce (576p)
 http://217.114.191.150/Solnce/index.m3u8
+#EXTINF:-1 tvg-id="SONGTVRussia.ru@SD" group-title="Rusiya",SONGTV Russia
+https://songtv.hls.iptvdc.com/web-russia/playlist.m3u8
 #EXTINF:-1 tvg-id="Soyuzny.ru@SD" group-title="Rusiya",Soyuzny (576p)
 https://souzny.mediacdn.ru/cdn/souzny/playlist.m3u8
 #EXTINF:-1 tvg-id="Spas.ru@SD" group-title="Rusiya",Spas (576p)
@@ -682,8 +666,6 @@ https://live-3.otcnet.ru/sportivny/index.m3u8
 http://s7.merlive.am/starsinema/index.m3u8
 #EXTINF:-1 tvg-id="StarFamily.ru@SD" group-title="Rusiya",Star Family (1080p)
 https://dash2.antik.sk/live/test_star_family_atktv/playlist.m3u8
-#EXTINF:-1 tvg-id="STARTAir.ru@SD" group-title="Rusiya",START Air (1080p)
-http://176.118.197.101/START_AIR/index.m3u8
 #EXTINF:-1 tvg-id="STS.ru@SD" group-title="Rusiya",STS (576p)
 http://31.148.5.241/kanal_13/index.m3u8
 #EXTINF:-1 tvg-id="STSkids.ru@SD" group-title="Rusiya",STS kids (576p)
@@ -838,8 +820,6 @@ https://live-saha.cdnvideo.ru/saha/saha/playlist.m3u8
 https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8
 #EXTINF:-1 tvg-id="NikaTV.ru@SD" group-title="Rusiya",Ника ТВ (576p)
 https://live-nikatv.cdnvideo.ru/nikatv/nikatv.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="NTM.ru@SD" group-title="Rusiya",НТМ (Народное телевидение Мордовии) (720p)
-https://live-ntm13.cdnvideo.ru/ntm13/smil:ntm13.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="NTS.ru@SD" group-title="Rusiya",НТС (Севастополь) (1080p)
 https://peqk71plnjy.a.trbcdn.net/livemaster/w4kz7pki62_nts_tv/playlist.m3u8
 #EXTINF:-1 tvg-id="OSN.ru@SD" group-title="Rusiya",ОСН (1080p)
