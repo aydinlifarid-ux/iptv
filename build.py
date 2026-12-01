@@ -10,6 +10,7 @@ SOURCES = {
 FREETV = RAW + "Free-TV/IPTV/master/playlist.m3u8"
 FREETV_GROUPS = {"Azerbaijan": "Azərbaycan", "Turkey": "Türkiyə", "Russia": "Rusiya"}
 HEALTH = RAW + "dearbulut/iptv/state/health.json"
+LOGOS = RAW + "iptv-org/database/master/data/logos.csv"
 MIN_SCORE = 60
 # Kanal əvəzinə reklam yayımlayan serverlər
 BAD_HOSTS = ["cinerama.uz"]
@@ -50,6 +51,19 @@ def clean(n):
     return re.sub(r"[ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ]", "", n).strip()
 
 health = {h["url"]: h for h in json.loads(get(HEALTH))}
+
+# Loqolar: kanal id -> ən yaxşı loqo (in_use, ən böyük)
+import csv, io
+logos = {}
+try:
+    for r in csv.DictReader(io.StringIO(get(LOGOS))):
+        cid = r["channel"].lower()
+        size = int(r["width"] or 0) * int(r["height"] or 0)
+        score = (r["in_use"].upper() == "TRUE", r["feed"] == "", r["format"] != "SVG", size)
+        if cid not in logos or score > logos[cid][0]:
+            logos[cid] = (score, r["url"])
+except Exception as e:
+    print("logos skipped:", e)
 
 # blacklist.txt: hər sətirdə bir kanal adı (böyük-kiçik hərf fərqi yoxdur, "(1080p)" yazmaq lazım deyil)
 import os
@@ -103,6 +117,10 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
     chosen.sort(key=lambda s: clean(s["name"]).lower())
     for s in chosen:
         head = re.sub(r'\s*group-title="[^"]*"', "", s["extinf"]).rsplit(",", 1)[0].rstrip()
+        if 'tvg-logo="' not in head or 'tvg-logo=""' in head:
+            cid = s["tid"].split("@")[0].lower()
+            if cid in logos:
+                head = re.sub(r'\s*tvg-logo="[^"]*"', "", head) + f' tvg-logo="{logos[cid][1]}"'
         lines.append(f'{head} group-title="{label}",{clean(s["name"])}')
         lines += s["extra"]
         lines.append(s["url"])
