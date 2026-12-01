@@ -12,6 +12,8 @@ FREETV_GROUPS = {"Azerbaijan": "Azərbaycan", "Turkey": "Türkiyə", "Russia": "
 HEALTH = RAW + "dearbulut/iptv/state/health.json"
 LOGOS = RAW + "iptv-org/database/master/data/logos.csv"
 CHANNELS = RAW + "iptv-org/database/master/data/channels.csv"
+FEEDS = RAW + "iptv-org/database/master/data/feeds.csv"
+SPORT_LANGS = {"rus", "tur", "aze"}
 SPORT_GROUP = "İdman"
 # idman kanalları üçün daha yumşaq hədd: oyun günü zəif link də heç nədən yaxşıdır
 SPORT_MIN_SCORE = 30
@@ -72,10 +74,21 @@ except Exception as e:
 
 # iptv-org bazasında "sports" kateqoriyalı kanallar
 SPORT_IDS = set()
+# başqa ölkələrin rusca / türkcə / azərbaycanca idman kanalları: id -> ölkə kodu
+EXTRA_SPORT = {}
 try:
+    langs = collections.defaultdict(set)
+    for r in csv.DictReader(io.StringIO(get(FEEDS))):
+        langs[r["channel"].lower()].update((r.get("languages") or "").split(";"))
     for r in csv.DictReader(io.StringIO(get(CHANNELS))):
-        if "sports" in (r.get("categories") or "").split(";"):
-            SPORT_IDS.add(r["id"].lower())
+        if "sports" not in (r.get("categories") or "").split(";"):
+            continue
+        cid = r["id"].lower(); SPORT_IDS.add(cid)
+        lg = langs.get(cid, set())
+        # ərəb dilli və çoxdilli (Eurosport kimi) kanalların linki adətən başqa dildədir
+        if (r["country"] not in ("AZ", "TR", "RU") and not r["closed"] and lg & SPORT_LANGS
+                and "ara" not in lg and len(lg) <= 3):
+            EXTRA_SPORT[cid] = r["country"].lower()
 except Exception as e:
     print("channels skipped:", e)
 
@@ -136,9 +149,28 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
     picked[label] = chosen
     print(label, len(chosen))
 
-# İdman qovluğu ən yuxarıda: AZ, TR, RU idman kanalları (eyni kanallar öz ölkə qovluğunda da qalır)
-picked = {SPORT_GROUP: [s for l in ["Azərbaycan", "Türkiyə", "Rusiya"] for s in picked[l] if is_sport(s)], **picked}
-print(SPORT_GROUP, len(picked[SPORT_GROUP]))
+# İdman qovluğu ən yuxarıda: 3 ölkə qovluğunda OLMAYAN, rusca/türkcə/azərbaycanca idman kanalları
+have = {key(s) for l in picked for s in picked[l]}
+sgroups = collections.defaultdict(list)
+for cc in sorted(set(EXTRA_SPORT.values())):
+    try:
+        for s in parse(get(RAW + f"iptv-org/iptv/master/streams/{cc}.m3u")):
+            cid = s["tid"].split("@")[0].lower()
+            if cid in EXTRA_SPORT and key(s) not in have and not blocked(s) and "youtube.com" not in s["url"]:
+                sgroups[key(s)].append(s)
+    except Exception as e:
+        print("streams", cc, "skipped:", e)
+sport = []
+for ss in sgroups.values():
+    hs = [(s, health.get(s["url"]) or {}) for s in ss]
+    ok = [x for x in hs if x[1].get("status") == "online" and x[1].get("score", 0) >= SPORT_MIN_SCORE]
+    # xaricdən bloklanan (məs. Setanta Eurasia Qafqaz/Mərkəzi Asiya üçündür) Azərbaycanda aça bilər
+    ok = ok or [x for x in hs if x[1].get("status") == "blocked" and x[1].get("score", 0) >= 50]
+    if ok:
+        sport.append(max(ok, key=lambda x: (x[1]["score"] >= 90, (x[1].get("media") or {}).get("height") or 0, x[1]["score"]))[0])
+sport.sort(key=lambda s: clean(s["name"]).lower())
+picked = {SPORT_GROUP: sport, **picked}
+print(SPORT_GROUP, len(sport))
 
 lines = ["#EXTM3U"]
 for label, chosen in picked.items():
