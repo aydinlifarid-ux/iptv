@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="az">
+<head>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Huso TV">
+<meta name="theme-color" content="#0e1116">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta charset="utf-8">
+<title>Huso TV</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data: http: https:; media-src * blob: data:; img-src * data: blob:; connect-src *;">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="side">
+    <div class="brand"><span class="dot"></span>Huso TV</div>
+    <button data-view="live" class="nav active"><i>📺</i><span>Canlı TV</span></button>
+    <button data-view="movies" class="nav xt"><i>🎬</i><span>Filmlər</span></button>
+    <button data-view="series" class="nav xt"><i>🎞️</i><span>Seriallar</span></button>
+    <button data-view="fav" class="nav"><i>★</i><span>Sevimlilər</span></button>
+    <button data-view="recent" class="nav"><i>🕘</i><span>Son baxılan</span></button>
+    <div class="grow"></div>
+    <select id="plSelect" title="Aktiv pleylist"></select>
+    <button data-view="playlists" class="nav"><i>☰</i><span>Pleylistlər</span></button>
+    <button data-view="settings" class="nav"><i>⚙</i><span>Ayarlar</span></button>
+  </nav>
+
+  <section id="browser">
+    <div id="groupsCol">
+      <div class="colHead" id="groupsHead">Qruplar</div>
+      <div id="groups" class="scroll"></div>
+    </div>
+    <div id="listCol">
+      <div class="colHead"><input id="search" placeholder="Axtar…  (Ctrl+F)" autocomplete="off"></div>
+      <div id="list" class="scroll vlist"><div class="vspace"></div></div>
+      <div id="grid" class="scroll hidden"></div>
+    </div>
+  </section>
+
+  <section id="stage">
+    <div id="playerWrap">
+      <video id="video" autoplay playsinline autopictureinpicture></video>
+      <div id="overlay" class="hidden">
+        <div class="ovTop"><img id="ovLogo" alt=""><div><div id="ovName"></div><div id="ovNow"></div></div></div>
+      </div>
+      <div id="spinner" class="hidden"></div>
+      <div id="perr" class="hidden">
+        <div id="perrMsg">Yayım açılmadı</div>
+        <div class="row"><button id="retryBtn">Yenidən cəhd</button><button id="vlcBtn">VLC-də aç</button></div>
+      </div>
+      <div id="idle"><div class="big">Huso TV</div><div>Kanal seçin</div></div>
+      <div id="controls">
+        <button id="cPrev" title="Əvvəlki kanal (PgUp)">⏮</button>
+        <button id="cRew" title="10 san. geri (←)">⏪</button>
+        <button id="cPlay" title="Pauza (Space)">⏯</button>
+        <button id="cFwd" title="10 san. irəli (→)">⏩</button>
+        <button id="cNext" title="Növbəti kanal (PgDn)">⏭</button>
+        <input id="cVol" type="range" min="0" max="1" step="0.02" value="1" title="Səs">
+        <span class="grow"></span>
+        <select id="cQuality" title="Keyfiyyət" class="hidden"></select>
+        <select id="cAudio" title="Səs treki" class="hidden"></select>
+        <select id="cAspect" title="Ekran nisbəti">
+          <option value="contain">Avto</option><option value="fill">Uzat</option><option value="cover">Doldur</option>
+        </select>
+        <button id="cExt" title="Xarici pleyerdə aç">↗</button>
+        <button id="cPip" title="Kiçik pleyer">⧉</button>
+        <button id="cFs" title="Tam ekran (F)">⛶</button>
+      </div>
+    </div>
+    <div id="info">
+      <div id="infoHead"><img id="infoLogo" alt=""><div><div id="infoName">—</div><div id="infoGroup"></div></div><button id="favBtn" title="Sevimlilərə əlavə et">☆</button></div>
+      <div id="epg" class="scroll"></div>
+    </div>
+  </section>
+
+  <section id="page" class="hidden"></section>
+</div>
+
+<div id="modal" class="hidden"><div class="box" id="modalBox"></div></div>
+<div id="toast" class="hidden"></div>
+
+<script src="vendor/hls.min.js"></script>
+<script src="vendor/mpegts.js"></script>
+<script src="vendor/pako_inflate.min.js"></script>
+<script src="i18n.js"></script>
+<script src="epg.js"></script>
+<script src="platform.js"></script>
+<script src="app.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>
