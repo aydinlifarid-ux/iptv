@@ -82,7 +82,15 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
               if s["url"] in health and health[s["url"]]["status"] == "online"
               and health[s["url"]]["score"] >= MIN_SCORE]
         if ok:
-            chosen.append(max(ok, key=lambda x: x[1]["score"])[0])
+            # Əvvəl etibarlılıq (bal 90+), sonra ən yüksək keyfiyyət, sonra bal
+            def quality(x):
+                s, h = x
+                height = (h.get("media") or {}).get("height") or 0
+                if not height:
+                    m = re.search(r"\((\d{3,4})[pi]\)", s["name"])
+                    height = int(m.group(1)) if m else 0
+                return (h["score"] >= 90, height, h["score"])
+            chosen.append(max(ok, key=quality)[0])
         elif label == "Azərbaycan" and ss:
             # Yerli kanallar xaricdən bloklanır, amma Azərbaycanda açılır:
             # əvvəl "blocked", sonra yoxlanmamış, sonra qalanlar
