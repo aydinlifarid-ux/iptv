@@ -11,6 +11,8 @@ FREETV = RAW + "Free-TV/IPTV/master/playlist.m3u8"
 FREETV_GROUPS = {"Azerbaijan": "Azərbaycan", "Turkey": "Türkiyə", "Russia": "Rusiya"}
 HEALTH = RAW + "dearbulut/iptv/state/health.json"
 MIN_SCORE = 60
+# Kanal əvəzinə reklam yayımlayan serverlər
+BAD_HOSTS = ["cinerama.uz"]
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "iptv-builder"})
@@ -44,9 +46,22 @@ def key(s):
     return re.sub(r"[^a-z0-9а-яçəğıöşü]", "", n)
 
 def clean(n):
-    return re.sub(r"\s*\[(Geo-blocked|Not 24/7)\]", "", n).strip()
+    n = re.sub(r"\s*\[(Geo-blocked|Not 24/7)\]", "", n)
+    return re.sub(r"[ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ]", "", n).strip()
 
 health = {h["url"]: h for h in json.loads(get(HEALTH))}
+
+# blacklist.txt: hər sətirdə bir kanal adı (böyük-kiçik hərf fərqi yoxdur, "(1080p)" yazmaq lazım deyil)
+import os
+BLACK = set()
+if os.path.exists("blacklist.txt"):
+    for ln in open("blacklist.txt", encoding="utf-8"):
+        ln = ln.strip()
+        if ln and not ln.startswith("#"):
+            BLACK.add(re.sub(r"\s*\(.*?\)", "", ln).strip().lower())
+
+def blocked(s):
+    return re.sub(r"\s*\(.*?\)", "", clean(s["name"])).strip().lower() in BLACK
 cands = collections.defaultdict(list)
 for label, url in SOURCES.items():
     cands[label] += parse(get(url))
@@ -58,14 +73,25 @@ lines = ["#EXTM3U"]
 for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
     groups = collections.defaultdict(list)
     for s in cands[label]:
-        groups[key(s)].append(s)
+        if not blocked(s) and not any(b in s["url"] for b in BAD_HOSTS):
+            groups[key(s)].append(s)
     chosen = []
     for ss in groups.values():
+        ss = [s for s in ss if "youtube.com" not in s["url"]]
         ok = [(s, health[s["url"]]) for s in ss
               if s["url"] in health and health[s["url"]]["status"] == "online"
               and health[s["url"]]["score"] >= MIN_SCORE]
         if ok:
             chosen.append(max(ok, key=lambda x: x[1]["score"])[0])
+        elif label == "Azərbaycan" and ss:
+            # Yerli kanallar xaricdən bloklanır, amma Azərbaycanda açılır:
+            # əvvəl "blocked", sonra yoxlanmamış, sonra qalanlar
+            def rank(s):
+                h = health.get(s["url"])
+                if h is None:
+                    return 1
+                return {"blocked": 0, "timeout": 2, "error": 2}.get(h["status"], 3)
+            chosen.append(min(ss, key=rank))
     chosen.sort(key=lambda s: clean(s["name"]).lower())
     for s in chosen:
         head = re.sub(r'\s*group-title="[^"]*"', "", s["extinf"]).rsplit(",", 1)[0].rstrip()
