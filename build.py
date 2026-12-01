@@ -11,6 +11,11 @@ FREETV = RAW + "Free-TV/IPTV/master/playlist.m3u8"
 FREETV_GROUPS = {"Azerbaijan": "Azərbaycan", "Turkey": "Türkiyə", "Russia": "Rusiya"}
 HEALTH = RAW + "dearbulut/iptv/state/health.json"
 LOGOS = RAW + "iptv-org/database/master/data/logos.csv"
+CHANNELS = RAW + "iptv-org/database/master/data/channels.csv"
+SPORT_GROUP = "İdman"
+# idman kanalları üçün daha yumşaq hədd: oyun günü zəif link də heç nədən yaxşıdır
+SPORT_MIN_SCORE = 30
+SPORT_RE = re.compile(r"(spor|sport|idman|futbol|football|soccer|матч|спорт|футбол)", re.I)
 MIN_SCORE = 60
 # Kanal əvəzinə reklam yayımlayan serverlər
 BAD_HOSTS = ["cinerama.uz"]
@@ -65,6 +70,18 @@ try:
 except Exception as e:
     print("logos skipped:", e)
 
+# iptv-org bazasında "sports" kateqoriyalı kanallar
+SPORT_IDS = set()
+try:
+    for r in csv.DictReader(io.StringIO(get(CHANNELS))):
+        if "sports" in (r.get("categories") or "").split(";"):
+            SPORT_IDS.add(r["id"].lower())
+except Exception as e:
+    print("channels skipped:", e)
+
+def is_sport(s):
+    return s["tid"].split("@")[0].lower() in SPORT_IDS or bool(SPORT_RE.search(clean(s["name"])))
+
 # blacklist.txt: hər sətirdə bir kanal adı (böyük-kiçik hərf fərqi yoxdur, "(1080p)" yazmaq lazım deyil)
 import os
 BLACK = set()
@@ -83,7 +100,7 @@ for s in parse(get(FREETV)):
     if s["group"] in FREETV_GROUPS:
         cands[FREETV_GROUPS[s["group"]]].append(s)
 
-lines = ["#EXTM3U"]
+picked = {}
 for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
     groups = collections.defaultdict(list)
     for s in cands[label]:
@@ -92,9 +109,10 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
     chosen = []
     for ss in groups.values():
         ss = [s for s in ss if "youtube.com" not in s["url"]]
+        need = SPORT_MIN_SCORE if any(is_sport(s) for s in ss) else MIN_SCORE
         ok = [(s, health[s["url"]]) for s in ss
               if s["url"] in health and health[s["url"]]["status"] == "online"
-              and health[s["url"]]["score"] >= MIN_SCORE]
+              and health[s["url"]]["score"] >= need]
         if ok:
             # Əvvəl etibarlılıq (bal 90+), sonra ən yüksək keyfiyyət, sonra bal
             def quality(x):
@@ -115,6 +133,15 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
                 return {"blocked": 0, "timeout": 2, "error": 2}.get(h["status"], 3)
             chosen.append(min(ss, key=rank))
     chosen.sort(key=lambda s: clean(s["name"]).lower())
+    picked[label] = chosen
+    print(label, len(chosen))
+
+# İdman qovluğu ən yuxarıda: AZ, TR, RU idman kanalları (eyni kanallar öz ölkə qovluğunda da qalır)
+picked = {SPORT_GROUP: [s for l in ["Azərbaycan", "Türkiyə", "Rusiya"] for s in picked[l] if is_sport(s)], **picked}
+print(SPORT_GROUP, len(picked[SPORT_GROUP]))
+
+lines = ["#EXTM3U"]
+for label, chosen in picked.items():
     for s in chosen:
         head = re.sub(r'\s*group-title="[^"]*"', "", s["extinf"]).rsplit(",", 1)[0].rstrip()
         if 'tvg-logo="' not in head or 'tvg-logo=""' in head:
@@ -124,7 +151,6 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
         lines.append(f'{head} group-title="{label}",{clean(s["name"])}')
         lines += s["extra"]
         lines.append(s["url"])
-    print(label, len(chosen))
 
 if len(lines) < 50:
     raise SystemExit("Too few channels, keeping the old list")
