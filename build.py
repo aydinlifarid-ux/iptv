@@ -11,13 +11,6 @@ FREETV = RAW + "Free-TV/IPTV/master/playlist.m3u8"
 FREETV_GROUPS = {"Azerbaijan": "Azərbaycan", "Turkey": "Türkiyə", "Russia": "Rusiya"}
 HEALTH = RAW + "dearbulut/iptv/state/health.json"
 LOGOS = RAW + "iptv-org/database/master/data/logos.csv"
-CHANNELS = RAW + "iptv-org/database/master/data/channels.csv"
-FEEDS = RAW + "iptv-org/database/master/data/feeds.csv"
-SPORT_LANGS = {"rus", "tur", "aze"}
-SPORT_GROUP = "İdman"
-# idman kanalları üçün daha yumşaq hədd: oyun günü zəif link də heç nədən yaxşıdır
-SPORT_MIN_SCORE = 30
-SPORT_RE = re.compile(r"(spor|sport|idman|futbol|football|soccer|матч|спорт|футбол)", re.I)
 MIN_SCORE = 60
 # Kanal əvəzinə reklam yayımlayan serverlər
 BAD_HOSTS = ["cinerama.uz"]
@@ -72,29 +65,6 @@ try:
 except Exception as e:
     print("logos skipped:", e)
 
-# iptv-org bazasında "sports" kateqoriyalı kanallar
-SPORT_IDS = set()
-# başqa ölkələrin rusca / türkcə / azərbaycanca idman kanalları: id -> ölkə kodu
-EXTRA_SPORT = {}
-try:
-    langs = collections.defaultdict(set)
-    for r in csv.DictReader(io.StringIO(get(FEEDS))):
-        langs[r["channel"].lower()].update((r.get("languages") or "").split(";"))
-    for r in csv.DictReader(io.StringIO(get(CHANNELS))):
-        if "sports" not in (r.get("categories") or "").split(";"):
-            continue
-        cid = r["id"].lower(); SPORT_IDS.add(cid)
-        lg = langs.get(cid, set())
-        # ərəb dilli və çoxdilli (Eurosport kimi) kanalların linki adətən başqa dildədir
-        if (r["country"] not in ("AZ", "TR", "RU") and not r["closed"] and lg & SPORT_LANGS
-                and "ara" not in lg and len(lg) <= 3):
-            EXTRA_SPORT[cid] = r["country"].lower()
-except Exception as e:
-    print("channels skipped:", e)
-
-def is_sport(s):
-    return s["tid"].split("@")[0].lower() in SPORT_IDS or bool(SPORT_RE.search(clean(s["name"])))
-
 # blacklist.txt: hər sətirdə bir kanal adı (böyük-kiçik hərf fərqi yoxdur, "(1080p)" yazmaq lazım deyil)
 import os
 BLACK = set()
@@ -113,7 +83,7 @@ for s in parse(get(FREETV)):
     if s["group"] in FREETV_GROUPS:
         cands[FREETV_GROUPS[s["group"]]].append(s)
 
-picked = {}
+lines = ["#EXTM3U"]
 for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
     groups = collections.defaultdict(list)
     for s in cands[label]:
@@ -122,10 +92,9 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
     chosen = []
     for ss in groups.values():
         ss = [s for s in ss if "youtube.com" not in s["url"]]
-        need = SPORT_MIN_SCORE if any(is_sport(s) for s in ss) else MIN_SCORE
         ok = [(s, health[s["url"]]) for s in ss
               if s["url"] in health and health[s["url"]]["status"] == "online"
-              and health[s["url"]]["score"] >= need]
+              and health[s["url"]]["score"] >= MIN_SCORE]
         if ok:
             # Əvvəl etibarlılıq (bal 90+), sonra ən yüksək keyfiyyət, sonra bal
             def quality(x):
@@ -146,34 +115,6 @@ for label in ["Azərbaycan", "Türkiyə", "Rusiya"]:
                 return {"blocked": 0, "timeout": 2, "error": 2}.get(h["status"], 3)
             chosen.append(min(ss, key=rank))
     chosen.sort(key=lambda s: clean(s["name"]).lower())
-    picked[label] = chosen
-    print(label, len(chosen))
-
-# İdman qovluğu ən yuxarıda: 3 ölkə qovluğunda OLMAYAN, rusca/türkcə/azərbaycanca idman kanalları
-have = {key(s) for l in picked for s in picked[l]}
-sgroups = collections.defaultdict(list)
-for cc in sorted(set(EXTRA_SPORT.values())):
-    try:
-        for s in parse(get(RAW + f"iptv-org/iptv/master/streams/{cc}.m3u")):
-            cid = s["tid"].split("@")[0].lower()
-            if cid in EXTRA_SPORT and key(s) not in have and not blocked(s) and "youtube.com" not in s["url"]:
-                sgroups[key(s)].append(s)
-    except Exception as e:
-        print("streams", cc, "skipped:", e)
-sport = []
-for ss in sgroups.values():
-    hs = [(s, health.get(s["url"]) or {}) for s in ss]
-    ok = [x for x in hs if x[1].get("status") == "online" and x[1].get("score", 0) >= SPORT_MIN_SCORE]
-    # xaricdən bloklanan (məs. Setanta Eurasia Qafqaz/Mərkəzi Asiya üçündür) Azərbaycanda aça bilər
-    ok = ok or [x for x in hs if x[1].get("status") == "blocked" and x[1].get("score", 0) >= 50]
-    if ok:
-        sport.append(max(ok, key=lambda x: (x[1]["score"] >= 90, (x[1].get("media") or {}).get("height") or 0, x[1]["score"]))[0])
-sport.sort(key=lambda s: clean(s["name"]).lower())
-picked = {SPORT_GROUP: sport, **picked}
-print(SPORT_GROUP, len(sport))
-
-lines = ["#EXTM3U"]
-for label, chosen in picked.items():
     for s in chosen:
         head = re.sub(r'\s*group-title="[^"]*"', "", s["extinf"]).rsplit(",", 1)[0].rstrip()
         if 'tvg-logo="' not in head or 'tvg-logo=""' in head:
@@ -183,6 +124,7 @@ for label, chosen in picked.items():
         lines.append(f'{head} group-title="{label}",{clean(s["name"])}')
         lines += s["extra"]
         lines.append(s["url"])
+    print(label, len(chosen))
 
 if len(lines) < 50:
     raise SystemExit("Too few channels, keeping the old list")
