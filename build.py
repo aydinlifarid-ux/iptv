@@ -164,6 +164,8 @@ sport = []
 for ss in sgroups.values():
     hs = [(s, health.get(s["url"]) or {}) for s in ss]
     ok = [x for x in hs if x[1].get("status") == "online" and x[1].get("score", 0) >= SPORT_MIN_SCORE]
+    # xaricdən bloklanan (məs. Setanta Eurasia Qafqaz/Mərkəzi Asiya üçündür) Azərbaycanda aça bilər
+    ok = ok or [x for x in hs if x[1].get("status") == "blocked" and x[1].get("score", 0) >= 50]
     if ok:
         sport.append(max(ok, key=lambda x: (x[1]["score"] >= 90, (x[1].get("media") or {}).get("height") or 0, x[1]["score"]))[0])
 sport.sort(key=lambda s: clean(s["name"]).lower())
