@@ -107,8 +107,8 @@ https://starmenajo.com/hls/almahriah/index.m3u8
 https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/playlist.m3u8
 #EXTINF:-1 tvg-id="ArasTV.tr@SD" tvg-logo="https://i.imgur.com/JsDCyWG.png" group-title="Türkiyə",ARAS TV (576p)
 http://1.rtmp.org/tv217/yayin.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="ATV.tr@SD" tvg-logo="https://i.imgur.com/HyVUwFC.png" group-title="Türkiyə",ATV (360p)
-http://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_360p.m3u8
+#EXTINF:-1 tvg-id="ATV.tr@SD" tvg-logo="https://i.imgur.com/HyVUwFC.png" group-title="Türkiyə",ATV (1080p)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
 #EXTINF:-1 tvg-id="ATVAlanya.tr@SD" tvg-logo="https://i.imgur.com/bUwarR0.png" group-title="Türkiyə",ATV Alanya (1080p)
 https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8
 #EXTINF:-1 tvg-id="BenguturkTV.tr@SD" tvg-logo="https://i.imgur.com/p3ON1oX.png" group-title="Türkiyə",BENGÜTÜRK TV (720p)
@@ -235,8 +235,6 @@ https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8
 #EXTINF:-1 tvg-id="MojTV.tr@SD" tvg-logo="https://tvmoj.com/wp-content/uploads/2026/02/logojadidmoj-1-300x143.png" group-title="Türkiyə",Moj TV (1080p)
 https://mojhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="NOW.tr@SD" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Türkiyə",NOW (720p)
-https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8
 #EXTINF:-1 tvg-id="" group-title="Türkiyə",NOW TV (720p)
 https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 #EXTINF:-1 tvg-id="NTV.tr@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NTV_%28Turkey%29_logo.svg/960px-NTV_%28Turkey%29_logo.svg.png" group-title="Türkiyə",NTV (1080p)
@@ -251,6 +249,8 @@ https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="OlayTurkTV.tr@SD" tvg-logo="https://i.imgur.com/e9ca6gc.png" group-title="Türkiyə",Olay Türk TV Kayseri (720p)
 https://live.artidijitalmedya.com/artidijital_olayturk/olayturk/playlist.m3u8
+#EXTINF:-1 tvg-id="On4TV.tr@SD" tvg-logo="https://i.imgur.com/qGRa1KI.png" group-title="Türkiyə",On4 TV (1080p)
+https://live.artidijitalmedya.com/artidijital_on4tv/on4tv/playlist.m3u8
 #EXTINF:-1 tvg-id="PatiTV.tr@SD" tvg-logo="https://patitv.com.tr/wp-content/themes/pati-tv/assets/img/logo-240.png" group-title="Türkiyə",Pati TV (1080p)
 https://patitv.radyotelekomtv.com:3958/live/patitvlive.m3u8
 #EXTINF:-1 tvg-id="PowerDance.tr@SD" tvg-logo="https://i.imgur.com/QpPteBO.png" group-title="Türkiyə",Power Dance (1080p)
@@ -261,6 +261,8 @@ https://livetv.powerapp.com.tr/plove/love.smil/playlist.m3u8
 https://live.artidijitalmedya.com/artidijital_powertv/powertv/playlist.m3u8
 #EXTINF:-1 tvg-id="PowerTurkAkustik.tr@SD" tvg-logo="https://i.imgur.com/driabBO.png" group-title="Türkiyə",Power Türk Akustik (1080p)
 https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="PowerTurkSlow.tr@SD" tvg-logo="https://i.imgur.com/tQSoQXW.png" group-title="Türkiyə",Power Türk Slow (1080p)
+https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="PowerTurkTaptaze.tr@SD" tvg-logo="https://i.imgur.com/a5nW3HU.png" group-title="Türkiyə",Power Türk Taptaze (1080p)
 https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="PowerTurkTV.tr@SD" tvg-logo="https://i.imgur.com/9OPoXQG.png" group-title="Türkiyə",PowerTürk TV (720p)
@@ -308,6 +310,8 @@ https://live.artidijitalmedya.com/artidijital_tontv/tontv/playlist.m3u8
 https://tv.ensonhaber.com/tv24/tv24.m3u8
 #EXTINF:-1 tvg-id="TrabzonBuyuksehirBelediyesiTV.tr@FHD" tvg-logo="https://tbbweb.tv/img/logo.png" group-title="Türkiyə",Trabzon Buyuksehir Belediyesi TV
 https://tv191.radyotelekom.com.tr:3612/stream/play.m3u8
+#EXTINF:-1 tvg-id="TRT1.tr@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" group-title="Türkiyə",TRT 1 (1440p)
+https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRT3.tr@SD" tvg-logo="https://i.imgur.com/JrWFwBd.png" group-title="Türkiyə",TRT 3 (720p)
 https://tv-trt3.live.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTArabi.tr@SD" tvg-logo="https://i.imgur.com/dEfI2M9.png" group-title="Türkiyə",TRT Arabi (1080p)
@@ -385,12 +389,16 @@ http://58.147.140.106:8000/play/a0ji/index.m3u8
 http://58.147.140.106:8000/play/a0jj/index.m3u8
 #EXTINF:-1 tvg-id="AISTTV.ru@SD" tvg-logo="https://i.imgur.com/bcw0s4V.png" group-title="Rusiya",AIST TV (576p)
 http://194.143.148.28:8080/Aist/index.m3u8
+#EXTINF:-1 tvg-id="ANTENNA2000sMovies.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/2000s/picon.png" group-title="Rusiya",ANTENNA 2000s Movies
+https://live.antenna-tv.com/2000s/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNA70sMovies.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/70s/picon.png" group-title="Rusiya",ANTENNA 70s Movies
 https://live.antenna-tv.com/70s/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNA80sMovies.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/80s/picon.png" group-title="Rusiya",ANTENNA 80s Movies
 https://live.antenna-tv.com/80s/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAActionComedy.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/komedii-boeviki/picon.png" group-title="Rusiya",ANTENNA Action Comedy
 https://live.antenna-tv.com/komedii-boeviki/index.m3u8
+#EXTINF:-1 tvg-id="ANTENNAAdventure.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/priklyucheniya/picon.png" group-title="Rusiya",ANTENNA Adventure
+https://live.antenna-tv.com/priklyucheniya/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAAmoral.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/amoral/picon.png" group-title="Rusiya",ANTENNA Amoral
 https://live.antenna-tv.com/amoral/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAAnime.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/anime/picon.png" group-title="Rusiya",ANTENNA Anime
@@ -677,6 +685,8 @@ http://178.134.1.158:8081/t24/index.m3u8
 https://iam-profi.ru/hls-live/livepkgr/_definst_/liveevent/td720.m3u8
 #EXTINF:-1 tvg-id="TheExplorers.ru@SD" tvg-logo="https://www.oreol.tv/img/news/Logo_The_Explorers_Bleu.png" group-title="Rusiya",The Explorers (1080p)
 https://sofast-yupptv.vgcdn.net/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/4804aca3-dd54-43d1-8caa-0b836a76d9e9/manifest.m3u8
+#EXTINF:-1 tvg-id="TimelessDiziChannel.ru@SD" tvg-logo="https://i.imgur.com/s3Sqd4L.png" group-title="Rusiya",Timeless Dizi Channel
+https://allinonereborn2.online/xc/index.php?id=293310
 #EXTINF:-1 tvg-id="TNT.ru@SD" tvg-logo="https://i.imgur.com/T4A6rEI.png" group-title="Rusiya",TNT (576p)
 https://streaming.thestream.cyou/live/38-req_offset_28000000-req_window_0k_v5.m3u8
 #EXTINF:-1 tvg-id="TNVTatarstan.ru@SD" tvg-logo="https://i.imgur.com/58u9TQT.png" group-title="Rusiya",TNV-Tatarstan (720p)
