@@ -1,0 +1,5 @@
+HusoVideo.xcodeproj/
+build/
+Payload/
+*.ipa
+Resources/adfree.js
