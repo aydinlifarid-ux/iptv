@@ -1,5 +1,5 @@
 # AZ / TR / RU IPTV siyahısını qurur: yalnız son yoxlamada işlək olan linklər
-import json, re, collections, urllib.request
+import json, re, time, collections, http.client, urllib.error, urllib.request
 
 RAW = "https://raw.githubusercontent.com/"
 SOURCES = {
@@ -17,8 +17,17 @@ BAD_HOSTS = ["cinerama.uz"]
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "iptv-builder"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read().decode("utf-8", "ignore")
+    # GitHub bəzən anlıq 503 qaytarır: fasilə ilə təkrar yoxla
+    for wait in (5, 15, 30, 60, None):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read().decode("utf-8", "ignore")
+        except (OSError, http.client.HTTPException) as e:
+            permanent = isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429
+            if permanent or wait is None:
+                raise
+            print(f"{url}: {e}, {wait} s sonra təkrar", flush=True)
+            time.sleep(wait)
 
 def parse(text):
     out, lines, i = [], text.splitlines(), 0
